@@ -24,12 +24,10 @@ Representasi data objek dan data lainnya untuk jenis pajak daerah sesuai UU 1/20
 
 ### Pajak provinsi
 
-- Pajak Kendaraan Bermotor (PKB) — *dengan prasyarat, lihat di bawah*
-- Bea Balik Nama Kendaraan Bermotor (BBNKB) — *dengan prasyarat, lihat di bawah*
+- Pajak Kendaraan Bermotor (PKB)
+- Bea Balik Nama Kendaraan Bermotor (BBNKB)
 - Pajak Alat Berat (PAB)
 - Pajak Air Permukaan (PAP)
-
-**Prasyarat PKB/BBNKB.** Data kendaraan dikelola bersama dalam sistem Samsat (Bapenda, Polri, Jasa Raharja). Kewajiban ekspor data objek PKB/BBNKB oleh vendor baru berlaku setelah ada kesepakatan tertulis tentang sistem mana yang menjadi sumber data resmi (*system of record*) dan siapa yang wajib mengekspornya.
 
 > Opsen PKB dan opsen BBNKB (bagian kabupaten/kota) direpresentasikan sebagai atribut pembagian pada objek PKB/BBNKB, bukan objek tersendiri. Opsen Pajak MBLB (bagian provinsi) diperlakukan sama pada objek Pajak MBLB.
 
