@@ -49,3 +49,14 @@ Daftar keputusan desain standar beserta alasannya. Keputusan baru ditambahkan di
 - **Tanggal:** 2026-12-10
 - **Status:** disepakati
 - **Keputusan:** Frasa "data objek dan data lainnya" dipertahankan tanpa rincian untuk saat ini. Rincian "data lainnya" ditetapkan kemudian.
+
+## K-008 — `id_objek` berupa UUID; NOP dan pengenal resmi lain di `pengenal`
+
+- **Tanggal:** 2026-12-10
+- **Status:** disepakati
+- **Keputusan:** `id_objek` adalah kunci teknis permanen berupa UUID (RFC 9562, huruf kecil, format kanonis). UUIDv7 dianjurkan untuk objek baru; versi lain (misalnya v4 yang sudah ada di sistem sumber) tetap sah. NOP (PBB-P2) dan pengenal resmi lain dicatat di `pengenal[]`, bukan dipakai sebagai `id_objek`. Aturan siklus hidup:
+  - NOP berubah tanpa perubahan fisik objek (penomoran ulang, pemekaran wilayah, koreksi): `id_objek` tetap; NOP lama disimpan di `pengenal[]` dengan `berlaku_sampai`.
+  - Pemecahan/penggabungan bidang: objek hasil mendapat `id_objek` baru dan dihubungkan dengan `relasi_objek`.
+  - Pergantian subjek: hanya `subjek[]` yang berubah.
+- **Alasan:** NOP dan pengenal resmi lain bisa berubah selama objek masih sama, sehingga tidak cocok sebagai kunci permanen. UUID dapat dibuat tanpa koordinasi pusat, unik secara global (data antarpemda bisa digabung tanpa kunci gabungan), dan tidak membawa makna yang bisa usang. UUIDv7 berurutan menurut waktu sehingga ramah indeks basis data.
+- **Konsekuensi:** sistem sumber wajib menyimpan satu kolom UUID per objek dan menerbitkannya sekali (untuk data lama, dibuat saat ekspor pertama lalu disimpan; tidak boleh dibuat ulang di setiap ekspor).

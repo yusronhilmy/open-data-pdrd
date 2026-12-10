@@ -15,13 +15,7 @@
     "metadata"
   ],
   "properties": {
-    "id_objek": {
-      "description": "Pengenal unik objek di dalam satu pemda. Stabil seumur hidup objek dan tidak boleh dipakai ulang. Untuk PBB-P2 disarankan sama dengan NOP.",
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 64,
-      "pattern": "^[A-Za-z0-9._:-]+$"
-    },
+    "id_objek": { "$ref": "#/$defs/id_objek" },
     "versi_standar": {
       "description": "Versi standar yang dipakai record ini, format MAYOR.MINOR.",
       "type": "string",
@@ -76,7 +70,7 @@
       "format": "date"
     },
     "relasi_objek": {
-      "description": "Hubungan dengan objek lain, misalnya pemecahan/penggabungan NOP atau objek induk.",
+      "description": "Hubungan dengan objek lain, misalnya pemecahan/penggabungan objek atau objek induk. Rujukan memakai id_objek (UUID).",
       "type": "array",
       "items": { "$ref": "#/$defs/relasi_objek" }
     },
@@ -99,6 +93,12 @@
     }
   ],
   "$defs": {
+    "id_objek": {
+      "description": "Kunci teknis permanen objek berupa UUID (RFC 9562) dalam bentuk kanonis huruf kecil. Diterbitkan sekali saat objek pertama kali terdaftar, tidak berubah selama objek ada (termasuk saat NOP atau pengenal lain berubah), dan tidak boleh dipakai ulang. UUIDv7 dianjurkan untuk objek baru. Pengenal resmi seperti NOP dicatat di `pengenal`, bukan di sini.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
     "kode_wilayah": {
       "description": "Kode wilayah administrasi Kemendagri dengan pemisah titik: provinsi (11), kabupaten/kota (11.01), kecamatan (11.01.01), atau desa/kelurahan (11.01.01.2001).",
       "type": "string",
@@ -132,7 +132,9 @@
           "description": "true untuk pengenal utama objek. Tepat satu pengenal bertanda utama.",
           "type": "boolean"
         },
-        "penerbit": { "description": "Instansi/sistem yang menerbitkan pengenal.", "type": "string" }
+        "penerbit": { "description": "Instansi/sistem yang menerbitkan pengenal.", "type": "string" },
+        "berlaku_sejak": { "description": "Tanggal pengenal mulai dipakai untuk objek ini.", "type": "string", "format": "date" },
+        "berlaku_sampai": { "description": "Tanggal pengenal berhenti dipakai (misalnya NOP lama setelah penomoran ulang). Pengenal yang sudah berakhir tidak boleh bertanda utama.", "type": "string", "format": "date" }
       },
       "additionalProperties": false
     },
@@ -240,7 +242,7 @@
           "description": "Jenis hubungan dari sudut pandang objek ini.",
           "enum": ["induk", "anak", "pecahan_dari", "gabungan_dari", "pengganti_dari", "diganti_oleh", "terkait"]
         },
-        "id_objek": { "type": "string" },
+        "id_objek": { "$ref": "#/$defs/id_objek" },
         "tanggal": { "type": "string", "format": "date" }
       },
       "additionalProperties": false

@@ -1,4 +1,4 @@
 kode,nama,keterangan
 aktif,Aktif,Objek terdaftar dan dapat dikenai pajak/retribusi
 nonaktif,Nonaktif,"Objek untuk sementara tidak dikenai pajak/retribusi (misalnya usaha tutup sementara), dapat diaktifkan kembali"
-dihapus,Dihapus,"Objek dihapus dari basis data (misalnya NOP dimutasi/digabung atau objek tidak ada lagi); id_objek tidak boleh dipakai ulang"
+dihapus,Dihapus,"Objek dihapus dari basis data (misalnya bidang dipecah/digabung atau objek tidak ada lagi); id_objek (UUID) tidak boleh dipakai ulang"
