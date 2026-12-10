@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yusronhilmy/open-data-pdrd/schema/modul/pbb-p2.schema.json",
+  "title": "Objek PDRD - modul PBB-P2",
+  "description": "Objek Pajak Bumi dan Bangunan Perdesaan dan Perkotaan. Memperluas model inti Objek PDRD. Struktur atribut mengikuti SPOP/LSPOP (SISMIOP); konsep bidang dan penilaian selaras dengan ISO 19152 (LADM) Part 1 dan Part 4. Status: draf.",
+  "allOf": [
+    { "$ref": "../inti/objek-pdrd.schema.json" },
+    {
+      "type": "object",
+      "required": ["detail"],
+      "properties": {
+        "jenis_pdrd": { "const": "PBB_P2" },
+        "bentuk_objek": { "const": "lahan_bangunan" },
+        "pengenal": {
+          "contains": {
+            "type": "object",
+            "properties": { "skema": { "const": "NOP" }, "utama": { "const": true } },
+            "required": ["skema", "utama"]
+          }
+        },
+        "detail": { "$ref": "#/$defs/detail_pbb_p2" }
+      }
+    }
+  ],
+  "$defs": {
+    "nop": {
+      "description": "Nomor Objek Pajak 18 digit tanpa pemisah: provinsi(2) kab/kota(2) kecamatan(3) desa/kelurahan(3) blok(3) nomor urut(4) kode khusus(1).",
+      "type": "string",
+      "pattern": "^[0-9]{18}$"
+    },
+    "detail_pbb_p2": {
+      "type": "object",
+      "required": ["nop", "jenis_tanah", "bumi"],
+      "properties": {
+        "nop": { "$ref": "#/$defs/nop" },
+        "nop_bersama": {
+          "description": "NOP induk untuk objek bersama (misalnya satuan rumah susun/apartemen).",
+          "$ref": "#/$defs/nop"
+        },
+        "nib": {
+          "description": "Nomor Identifikasi Bidang dari ATR/BPN, jika sudah dipadankan.",
+          "type": "string",
+          "pattern": "^[0-9]{14}$"
+        },
+        "jenis_tanah": {
+          "description": "Jenis tanah sesuai SPOP. Lihat codelists/pbb-p2/jenis-tanah.csv.",
+          "enum": ["1", "2", "3", "4"]
+        },
+        "bumi": {
+          "type": "object",
+          "required": ["luas_m2"],
+          "properties": {
+            "luas_m2": { "type": "number", "minimum": 0 },
+            "kode_znt": {
+              "description": "Kode Zona Nilai Tanah tempat bidang berada.",
+              "type": "string",
+              "pattern": "^[A-Z0-9]{1,4}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "bangunan": {
+          "description": "Daftar bangunan di atas bidang (LSPOP). Kosong atau tidak ada untuk tanah kosong.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/bangunan" }
+        },
+        "penilaian": {
+          "description": "Hasil penilaian per tahun pajak. Cukup tahun terakhir; riwayat boleh disertakan.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/penilaian" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "bangunan": {
+      "type": "object",
+      "required": ["nomor_bangunan", "jpb", "luas_m2"],
+      "properties": {
+        "nomor_bangunan": { "type": "integer", "minimum": 1 },
+        "jpb": {
+          "description": "Jenis Penggunaan Bangunan (01-16). Lihat codelists/pbb-p2/jpb.csv.",
+          "type": "string",
+          "pattern": "^(0[1-9]|1[0-6])$"
+        },
+        "luas_m2": { "type": "number", "minimum": 0 },
+        "jumlah_lantai": { "type": "integer", "minimum": 1 },
+        "tahun_dibangun": { "type": "integer", "minimum": 1800, "maximum": 2100 },
+        "tahun_direnovasi": { "type": "integer", "minimum": 1800, "maximum": 2100 },
+        "daya_listrik_watt": { "type": "integer", "minimum": 0 },
+        "kondisi": { "description": "codelists/pbb-p2/kondisi-bangunan.csv", "enum": ["1", "2", "3", "4"] },
+        "konstruksi": { "description": "codelists/pbb-p2/konstruksi.csv", "enum": ["1", "2", "3", "4"] },
+        "atap": { "description": "codelists/pbb-p2/atap.csv", "enum": ["1", "2", "3", "4", "5"] },
+        "dinding": { "description": "codelists/pbb-p2/dinding.csv", "enum": ["1", "2", "3", "4", "5", "6"] },
+        "lantai": { "description": "codelists/pbb-p2/lantai.csv", "enum": ["1", "2", "3", "4", "5"] },
+        "langit_langit": { "description": "codelists/pbb-p2/langit-langit.csv", "enum": ["1", "2", "3"] },
+        "fasilitas": {
+          "description": "Fasilitas bangunan (AC, kolam renang, lift, pagar, dan lain-lain) dengan jumlah atau ukurannya.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kode", "jumlah"],
+            "properties": {
+              "kode": { "description": "Kode fasilitas (daftar kode menyusul).", "type": "string" },
+              "jumlah": { "type": "number", "minimum": 0 },
+              "satuan": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "penilaian": {
+      "type": "object",
+      "required": ["tahun_pajak", "njop_bumi", "njop_bangunan"],
+      "properties": {
+        "tahun_pajak": { "type": "integer", "minimum": 1986, "maximum": 2100 },
+        "kelas_bumi": { "type": "string" },
+        "kelas_bangunan": { "type": "string" },
+        "njop_bumi_per_m2": { "type": "number", "minimum": 0 },
+        "njop_bangunan_per_m2": { "type": "number", "minimum": 0 },
+        "njop_bumi": { "description": "Rupiah.", "type": "number", "minimum": 0 },
+        "njop_bangunan": { "description": "Rupiah.", "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

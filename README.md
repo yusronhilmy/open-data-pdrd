@@ -69,15 +69,32 @@ Catatan keputusan ada di [`docs/keputusan.md`](docs/keputusan.md).
 
 ## Pendekatan
 
-- **Model konseptual** yang netral terhadap format: satu model inti *Objek Pajak* ditambah modul per jenis pajak.
+- **Model konseptual** yang netral terhadap format: satu model inti *Objek PDRD* ditambah modul per jenis pajak/retribusi.
 - **Encoding wajib**: JSON yang divalidasi dengan JSON Schema (2020-12), geometri dalam GeoJSON, ekspor massal dalam NDJSON.
 - **Paket data**: file ZIP berisi `manifest.json`, satu file NDJSON per modul, dan snapshot daftar kode.
 - Mengacu ke standar internasional jika cocok (ISO 19152 LADM, OGC GroundWaterML 2, ISO/TS 5206-1, EITI) dan memakai pengenal resmi Indonesia (NOP, NPWPD, NRKB/nomor rangka/nomor mesin, kode wilayah Kemendagri, kode rekening pendapatan).
 
-## Rencana isi
+## Isi repo
 
-- `schema/` — JSON Schema model inti dan modul per jenis pajak
-- `docs/` — kamus data dan naskah standar
-- `codelists/` — daftar kode (CSV)
-- `examples/` — contoh paket data
-- `validator/` — alat validasi open source
+| Folder | Isi | Status |
+|---|---|---|
+| `schema/inti/` | JSON Schema model inti Objek PDRD | draf 0.1 |
+| `schema/modul/` | JSON Schema per jenis PDRD | PBB-P2 (draf 0.1); modul lain menyusul |
+| `codelists/` | Daftar kode (CSV) | jenis PDRD, bentuk objek, status, peran subjek, skema pengenal, kode SPOP/LSPOP PBB-P2 |
+| `docs/` | Kamus data dan catatan keputusan | [`kamus-data.md`](docs/kamus-data.md), [`keputusan.md`](docs/keputusan.md) |
+| `examples/` | Contoh data | `objek_pbb_p2.ndjson` |
+| `validator/` | Alat validasi | `validasi.py` |
+
+Belum tersedia: skema `manifest.json` dan paket ZIP, serta naskah standar.
+
+## Validasi
+
+```bash
+pip install "jsonschema>=4.18"
+python3 validator/validasi.py schema/modul/pbb-p2.schema.json examples/objek_pbb_p2.ndjson
+```
+
+## Lisensi
+
+- Naskah standar dan dokumentasi (`docs/`, README): [CC BY 4.0](LICENSE-CC-BY-4.0.txt)
+- Skema, daftar kode, contoh, dan validator: [Apache-2.0](LICENSE)

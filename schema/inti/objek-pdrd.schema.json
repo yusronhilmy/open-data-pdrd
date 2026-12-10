@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yusronhilmy/open-data-pdrd/schema/inti/objek-pdrd.schema.json",
+  "title": "Objek PDRD (model inti)",
+  "description": "Model inti untuk satu objek pajak daerah atau objek retribusi daerah. Berlaku untuk semua jenis PDRD. Atribut khusus per jenis ditempatkan di properti `detail` dan divalidasi oleh skema modul masing-masing. Status: draf.",
+  "type": "object",
+  "required": [
+    "id_objek",
+    "versi_standar",
+    "jenis_pdrd",
+    "bentuk_objek",
+    "pemda",
+    "status",
+    "pengenal",
+    "metadata"
+  ],
+  "properties": {
+    "id_objek": {
+      "description": "Pengenal unik objek di dalam satu pemda. Stabil seumur hidup objek dan tidak boleh dipakai ulang. Untuk PBB-P2 disarankan sama dengan NOP.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "versi_standar": {
+      "description": "Versi standar yang dipakai record ini, format MAYOR.MINOR.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "jenis_pdrd": {
+      "description": "Kode jenis pajak/retribusi. Lihat codelists/jenis-pdrd.csv.",
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "bentuk_objek": {
+      "description": "Bentuk dasar objek. Lihat codelists/bentuk-objek.csv.",
+      "enum": ["lahan_bangunan", "tempat_usaha", "titik_lokasi", "kendaraan_alat", "layanan", "izin", "transaksi"]
+    },
+    "pemda": { "$ref": "#/$defs/pemda" },
+    "pengenal": {
+      "description": "Daftar pengenal objek, baik pengenal utama maupun pengenal dari sistem lain (NOP, NIB BPN, nomor izin, NRKB, dan sebagainya). Minimal satu pengenal bertanda utama.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/pengenal" },
+      "contains": {
+        "type": "object",
+        "properties": { "utama": { "const": true } },
+        "required": ["utama"]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "nama_objek": {
+      "description": "Nama objek, misalnya nama usaha, nama gedung, atau nama lokasi. Kosongkan untuk objek yang tidak bernama (misalnya bidang tanah perorangan).",
+      "type": "string",
+      "maxLength": 255
+    },
+    "lokasi": { "$ref": "#/$defs/lokasi" },
+    "subjek": {
+      "description": "Referensi ke subjek (wajib pajak/wajib retribusi) beserta perannya. Hanya berisi referensi; data identitas subjek tidak dimuat di record objek.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/relasi_subjek" }
+    },
+    "status": {
+      "description": "Status siklus hidup objek. Lihat codelists/status-objek.csv.",
+      "enum": ["aktif", "nonaktif", "dihapus"]
+    },
+    "berlaku_sejak": {
+      "description": "Tanggal objek mulai terdaftar/berlaku.",
+      "type": "string",
+      "format": "date"
+    },
+    "berlaku_sampai": {
+      "description": "Tanggal objek berakhir (diisi jika status nonaktif atau dihapus).",
+      "type": "string",
+      "format": "date"
+    },
+    "relasi_objek": {
+      "description": "Hubungan dengan objek lain, misalnya pemecahan/penggabungan NOP atau objek induk.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/relasi_objek" }
+    },
+    "detail": {
+      "description": "Atribut khusus jenis PDRD. Strukturnya ditentukan skema modul (misalnya schema/modul/pbb-p2.schema.json).",
+      "type": "object"
+    },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "ekstensi": {
+      "description": "Atribut tambahan dari vendor atau pemda yang belum diatur standar. Setiap kunci wajib berawalan `x_`.",
+      "type": "object",
+      "propertyNames": { "pattern": "^x_[a-z0-9_]+$" }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "enum": ["nonaktif", "dihapus"] } }, "required": ["status"] },
+      "then": { "required": ["berlaku_sampai"] }
+    }
+  ],
+  "$defs": {
+    "kode_wilayah": {
+      "description": "Kode wilayah administrasi Kemendagri dengan pemisah titik: provinsi (11), kabupaten/kota (11.01), kecamatan (11.01.01), atau desa/kelurahan (11.01.01.2001).",
+      "type": "string",
+      "pattern": "^[0-9]{2}(\\.[0-9]{2}(\\.[0-9]{2}(\\.[0-9]{4})?)?)?$"
+    },
+    "pemda": {
+      "description": "Pemerintah daerah pengelola objek.",
+      "type": "object",
+      "required": ["kode_wilayah"],
+      "properties": {
+        "kode_wilayah": {
+          "description": "Kode wilayah provinsi atau kabupaten/kota pengelola.",
+          "type": "string",
+          "pattern": "^[0-9]{2}(\\.[0-9]{2})?$"
+        },
+        "nama": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "pengenal": {
+      "type": "object",
+      "required": ["skema", "nilai"],
+      "properties": {
+        "skema": {
+          "description": "Jenis pengenal. Lihat codelists/skema-pengenal.csv.",
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "nilai": { "type": "string", "minLength": 1 },
+        "utama": {
+          "description": "true untuk pengenal utama objek. Tepat satu pengenal bertanda utama.",
+          "type": "boolean"
+        },
+        "penerbit": { "description": "Instansi/sistem yang menerbitkan pengenal.", "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "alamat": {
+      "type": "object",
+      "properties": {
+        "jalan": { "type": "string" },
+        "nomor": { "type": "string" },
+        "blok": { "type": "string" },
+        "rt": { "type": "string", "pattern": "^[0-9]{1,3}$" },
+        "rw": { "type": "string", "pattern": "^[0-9]{1,3}$" },
+        "kode_wilayah": {
+          "description": "Kode desa/kelurahan Kemendagri (tingkat paling rinci yang diketahui).",
+          "$ref": "#/$defs/kode_wilayah"
+        },
+        "kode_pos": { "type": "string", "pattern": "^[0-9]{5}$" },
+        "teks_lengkap": { "description": "Alamat dalam satu baris, apa adanya dari sistem sumber.", "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "posisi": {
+      "type": "array",
+      "description": "Koordinat [bujur, lintang] dalam WGS 84 (EPSG:4326), sesuai RFC 7946.",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+        { "type": "number", "minimum": -180, "maximum": 180 },
+        { "type": "number", "minimum": -90, "maximum": 90 }
+      ],
+      "items": { "type": "number" }
+    },
+    "cincin": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/posisi" }
+    },
+    "geometri": {
+      "description": "Geometri GeoJSON (RFC 7946): Point, Polygon, atau MultiPolygon, koordinat WGS 84.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": { "type": { "const": "Point" }, "coordinates": { "$ref": "#/$defs/posisi" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": {
+            "type": { "const": "Polygon" },
+            "coordinates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cincin" } }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": {
+            "type": { "const": "MultiPolygon" },
+            "coordinates": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cincin" } }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "lokasi": {
+      "type": "object",
+      "properties": {
+        "alamat": { "$ref": "#/$defs/alamat" },
+        "geometri": { "$ref": "#/$defs/geometri" },
+        "sumber_geometri": {
+          "description": "Asal geometri: survei, digitasi, geocoding, gps_perangkat, atau tidak_diketahui.",
+          "enum": ["survei", "digitasi", "geocoding", "gps_perangkat", "tidak_diketahui"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "relasi_subjek": {
+      "type": "object",
+      "required": ["ref_subjek", "peran"],
+      "properties": {
+        "ref_subjek": {
+          "description": "Pengenal subjek di sistem sumber (misalnya NPWPD atau ID internal). Bukan NIK.",
+          "type": "string",
+          "minLength": 1
+        },
+        "peran": {
+          "description": "Peran subjek terhadap objek. Lihat codelists/peran-subjek.csv.",
+          "enum": ["pemilik", "penyewa", "pengelola", "pemakai", "penanggung_pajak", "pemegang_izin", "lainnya"]
+        },
+        "berlaku_sejak": { "type": "string", "format": "date" },
+        "berlaku_sampai": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "relasi_objek": {
+      "type": "object",
+      "required": ["jenis", "id_objek"],
+      "properties": {
+        "jenis": {
+          "description": "Jenis hubungan dari sudut pandang objek ini.",
+          "enum": ["induk", "anak", "pecahan_dari", "gabungan_dari", "pengganti_dari", "diganti_oleh", "terkait"]
+        },
+        "id_objek": { "type": "string" },
+        "tanggal": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["diperbarui_pada"],
+      "properties": {
+        "dibuat_pada": { "type": "string", "format": "date-time" },
+        "diperbarui_pada": { "type": "string", "format": "date-time" },
+        "sistem_sumber": { "description": "Nama dan versi sistem asal data.", "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

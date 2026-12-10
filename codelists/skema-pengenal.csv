@@ -1,0 +1,9 @@
+kode,nama,penerbit
+NOP,Nomor Objek Pajak (PBB-P2),Pemda (Bapenda/BPKPD)
+NIB_BIDANG,Nomor Identifikasi Bidang,Kementerian ATR/BPN
+NOPD,Nomor Objek Pajak Daerah (selain PBB-P2),Pemda
+NRKB,Nomor Registrasi Kendaraan Bermotor,Polri
+NOMOR_RANGKA,Nomor rangka kendaraan (VIN),Pabrikan
+NOMOR_IZIN,Nomor izin/persetujuan,Instansi penerbit izin
+NIB_OSS,Nomor Induk Berusaha,Sistem OSS
+ID_INTERNAL,Pengenal internal sistem sumber,Vendor/pemda

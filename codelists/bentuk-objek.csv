@@ -1,0 +1,8 @@
+kode,nama,keterangan
+lahan_bangunan,Lahan dan/atau bangunan,"Bidang tanah dan bangunan di atasnya, misalnya objek PBB-P2 atau aset daerah yang disewakan"
+tempat_usaha,Tempat usaha,"Lokasi kegiatan usaha, misalnya restoran, hotel, tempat hiburan, kios pasar"
+titik_lokasi,Titik lokasi,"Objek yang melekat pada satu titik atau area, misalnya reklame, sumur air tanah, titik parkir, lokasi tambang"
+kendaraan_alat,Kendaraan atau alat,Kendaraan bermotor atau alat berat
+layanan,Layanan,"Objek berupa layanan yang diberikan pemda, misalnya pelayanan kesehatan atau kebersihan"
+izin,Izin/persetujuan,"Objek berupa izin atau persetujuan, misalnya PBG atau izin pertambangan rakyat"
+transaksi,Transaksi,"Objek berupa peristiwa, misalnya perolehan hak (BPHTB) atau balik nama kendaraan (BBNKB)"

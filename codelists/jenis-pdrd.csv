@@ -1,0 +1,36 @@
+kode,nama,kategori,tingkat,bentuk_objek_umum,tahap
+PBB_P2,Pajak Bumi dan Bangunan Perdesaan dan Perkotaan,pajak,kabupaten_kota,lahan_bangunan,1
+BPHTB,Bea Perolehan Hak atas Tanah dan Bangunan,pajak,kabupaten_kota,transaksi,1
+PBJT_MAKMIN,PBJT atas Makanan dan/atau Minuman,pajak,kabupaten_kota,tempat_usaha,1
+PBJT_LISTRIK,PBJT atas Tenaga Listrik,pajak,kabupaten_kota,tempat_usaha,1
+PBJT_HOTEL,PBJT atas Jasa Perhotelan,pajak,kabupaten_kota,tempat_usaha,1
+PBJT_PARKIR,PBJT atas Jasa Parkir,pajak,kabupaten_kota,tempat_usaha,1
+PBJT_HIBURAN,PBJT atas Jasa Kesenian dan Hiburan,pajak,kabupaten_kota,tempat_usaha,1
+REKLAME,Pajak Reklame,pajak,kabupaten_kota,titik_lokasi,1
+PAT,Pajak Air Tanah,pajak,kabupaten_kota,titik_lokasi,1
+MBLB,Pajak Mineral Bukan Logam dan Batuan,pajak,kabupaten_kota,titik_lokasi,1
+WALET,Pajak Sarang Burung Walet,pajak,kabupaten_kota,tempat_usaha,1
+PKB,Pajak Kendaraan Bermotor,pajak,provinsi,kendaraan_alat,1
+BBNKB,Bea Balik Nama Kendaraan Bermotor,pajak,provinsi,transaksi,1
+PAB,Pajak Alat Berat,pajak,provinsi,kendaraan_alat,1
+PAP,Pajak Air Permukaan,pajak,provinsi,titik_lokasi,1
+PBBKB,Pajak Bahan Bakar Kendaraan Bermotor,pajak,provinsi,,2
+ROKOK,Pajak Rokok,pajak,provinsi,,2
+RJU_KESEHATAN,Retribusi Pelayanan Kesehatan,retribusi_jasa_umum,,layanan,1
+RJU_KEBERSIHAN,Retribusi Pelayanan Kebersihan,retribusi_jasa_umum,,layanan,1
+RJU_PARKIR_TEPI_JALAN,Retribusi Pelayanan Parkir di Tepi Jalan Umum,retribusi_jasa_umum,,titik_lokasi,1
+RJU_PASAR,Retribusi Pelayanan Pasar,retribusi_jasa_umum,,tempat_usaha,1
+RJU_LALU_LINTAS,Retribusi Pengendalian Lalu Lintas,retribusi_jasa_umum,,layanan,1
+RJUS_TEMPAT_USAHA,Retribusi Penyediaan Tempat Kegiatan Usaha (pasar grosir/pertokoan/lainnya),retribusi_jasa_usaha,,tempat_usaha,1
+RJUS_PELELANGAN,Retribusi Penyediaan Tempat Pelelangan,retribusi_jasa_usaha,,tempat_usaha,1
+RJUS_TEMPAT_PARKIR,Retribusi Penyediaan Tempat Khusus Parkir di Luar Badan Jalan,retribusi_jasa_usaha,,titik_lokasi,1
+RJUS_PENGINAPAN,Retribusi Penyediaan Tempat Penginapan/Pesanggrahan/Vila,retribusi_jasa_usaha,,tempat_usaha,1
+RJUS_RPH,Retribusi Pelayanan Rumah Pemotongan Hewan Ternak,retribusi_jasa_usaha,,layanan,1
+RJUS_KEPELABUHANAN,Retribusi Pelayanan Jasa Kepelabuhanan,retribusi_jasa_usaha,,layanan,1
+RJUS_REKREASI,Retribusi Pelayanan Tempat Rekreasi/Pariwisata/Olahraga,retribusi_jasa_usaha,,tempat_usaha,1
+RJUS_PENYEBERANGAN,Retribusi Pelayanan Penyeberangan di Air,retribusi_jasa_usaha,,layanan,1
+RJUS_HASIL_PRODUKSI,Retribusi Penjualan Hasil Produksi Usaha Pemda,retribusi_jasa_usaha,,transaksi,1
+RJUS_PEMANFAATAN_ASET,Retribusi Pemanfaatan Aset Daerah,retribusi_jasa_usaha,,lahan_bangunan,1
+RPT_PBG,Retribusi Persetujuan Bangunan Gedung,retribusi_perizinan_tertentu,,izin,1
+RPT_TKA,Retribusi Penggunaan Tenaga Kerja Asing,retribusi_perizinan_tertentu,,izin,1
+RPT_TAMBANG_RAKYAT,Retribusi Pengelolaan Pertambangan Rakyat,retribusi_perizinan_tertentu,,izin,1

@@ -26,6 +26,26 @@ Daftar keputusan desain standar beserta alasannya. Keputusan baru ditambahkan di
 ## K-004 — Prasyarat sumber data resmi untuk PKB/BBNKB
 
 - **Tanggal:** 2026-12-10
-- **Status:** disepakati
+- **Status:** dibatalkan (2026-12-10). PKB dan BBNKB masuk ruang lingkup tahap pertama tanpa prasyarat.
 - **Keputusan:** Modul objek PKB dan BBNKB tetap disusun pada tahap pertama, tetapi kewajiban ekspor oleh vendor baru berlaku setelah ada kesepakatan tertulis tentang sistem sumber data resmi (*system of record*) dan pihak yang wajib mengekspor.
 - **Alasan:** data kendaraan dikelola bersama dalam sistem Samsat (Bapenda, Polri, Jasa Raharja); tanpa kejelasan pemilik data, kewajiban ekspor tidak dapat ditegakkan.
+
+## K-005 — Nama model inti: Objek PDRD
+
+- **Tanggal:** 2026-12-10
+- **Status:** disepakati
+- **Keputusan:** Model inti dinamai *Objek PDRD* dan berlaku untuk objek pajak daerah maupun objek retribusi daerah.
+- **Alasan:** ruang lingkup mencakup retribusi jasa umum, jasa usaha, dan perizinan tertentu, bukan hanya pajak.
+
+## K-006 — Lisensi
+
+- **Tanggal:** 2026-12-10
+- **Status:** disepakati
+- **Keputusan:** Naskah standar dan dokumentasi memakai CC BY 4.0. Skema, daftar kode, contoh, dan validator memakai Apache-2.0.
+- **Alasan:** CC BY 4.0 lazim untuk dokumen terbuka; Apache-2.0 memberi kebebasan vendor memakai dan memodifikasi skema/kode beserta pemberian hak paten yang eksplisit.
+
+## K-007 — Ruang lingkup "data lainnya"
+
+- **Tanggal:** 2026-12-10
+- **Status:** disepakati
+- **Keputusan:** Frasa "data objek dan data lainnya" dipertahankan tanpa rincian untuk saat ini. Rincian "data lainnya" ditetapkan kemudian.
