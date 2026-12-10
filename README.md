@@ -2,8 +2,6 @@
 
 Standar terbuka untuk representasi data **objek pajak dan retribusi daerah (PDRD)** di Indonesia.
 
-Tujuannya agar setiap vendor sistem pajak daerah wajib menyediakan data objek yang dikelolanya dalam format standar yang terbuka, sehingga pemerintah daerah bisa berpindah vendor tanpa kehilangan data (mengurangi *vendor lock-in*).
-
 > **Status: draf awal.** Isi repo ini masih dalam penyusunan dan belum menjadi acuan resmi.
 
 ## Ruang lingkup tahap pertama
