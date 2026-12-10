@@ -6,7 +6,7 @@ Standar terbuka untuk representasi data **pajak dan retribusi daerah (PDRD)** di
 
 ## Ruang lingkup tahap pertama
 
-Representasi data objek dan data lainnya untuk jenis pajak daerah sesuai UU 1/2022 (HKPD):
+Representasi data objek dan data lainnya untuk jenis pajak daerah dan retribusi daerah sesuai UU 1/2022 (HKPD):
 
 ### Pajak kabupaten/kota
 
@@ -30,6 +30,33 @@ Representasi data objek dan data lainnya untuk jenis pajak daerah sesuai UU 1/20
 - Pajak Air Permukaan (PAP)
 
 > Opsen PKB dan opsen BBNKB (bagian kabupaten/kota) direpresentasikan sebagai atribut pembagian pada objek PKB/BBNKB, bukan objek tersendiri. Opsen Pajak MBLB (bagian provinsi) diperlakukan sama pada objek Pajak MBLB.
+
+### Retribusi Jasa Umum
+
+- Pelayanan kesehatan
+- Pelayanan kebersihan
+- Pelayanan parkir di tepi jalan umum
+- Pelayanan pasar
+- Pengendalian lalu lintas
+
+### Retribusi Jasa Usaha
+
+- Penyediaan tempat kegiatan usaha berupa pasar grosir, pertokoan, dan tempat kegiatan usaha lainnya
+- Penyediaan tempat pelelangan ikan, ternak, hasil bumi, dan hasil hutan termasuk fasilitas lainnya dalam lingkungan tempat pelelangan
+- Penyediaan tempat khusus parkir di luar badan jalan
+- Penyediaan tempat penginapan/pesanggrahan/vila
+- Pelayanan rumah pemotongan hewan ternak
+- Pelayanan jasa kepelabuhanan
+- Pelayanan tempat rekreasi, pariwisata, dan olahraga
+- Pelayanan penyeberangan orang atau barang dengan menggunakan kendaraan di air
+- Penjualan hasil produksi usaha Pemerintah Daerah
+- Pemanfaatan aset Daerah yang tidak mengganggu penyelenggaraan tugas dan fungsi organisasi perangkat Daerah dan/atau optimalisasi aset Daerah dengan tidak mengubah status kepemilikan sesuai dengan ketentuan peraturan perundang-undangan
+
+### Retribusi Perizinan Tertentu
+
+- Persetujuan bangunan gedung
+- Penggunaan tenaga kerja asing
+- Pengelolaan pertambangan rakyat
 
 ## Ruang lingkup tahap kedua: modul penerimaan
 
