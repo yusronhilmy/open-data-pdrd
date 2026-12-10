@@ -6,7 +6,7 @@ Standar terbuka untuk representasi data **objek pajak dan retribusi daerah (PDRD
 
 ## Ruang lingkup tahap pertama
 
-Representasi data objek untuk jenis pajak daerah sesuai UU 1/2022 (HKPD):
+Representasi data objek dan data lainnya untuk jenis pajak daerah sesuai UU 1/2022 (HKPD):
 
 ### Pajak kabupaten/kota
 
