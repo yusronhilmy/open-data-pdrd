@@ -26,14 +26,23 @@ Representasi data objek untuk jenis pajak daerah sesuai UU 1/2022 (HKPD):
 
 ### Pajak provinsi
 
-- Pajak Kendaraan Bermotor (PKB)
-- Bea Balik Nama Kendaraan Bermotor (BBNKB)
+- Pajak Kendaraan Bermotor (PKB) — *dengan prasyarat, lihat di bawah*
+- Bea Balik Nama Kendaraan Bermotor (BBNKB) — *dengan prasyarat, lihat di bawah*
 - Pajak Alat Berat (PAB)
 - Pajak Air Permukaan (PAP)
-- Pajak Bahan Bakar Kendaraan Bermotor (PBBKB)
-- Pajak Rokok
+
+**Prasyarat PKB/BBNKB.** Data kendaraan dikelola bersama dalam sistem Samsat (Bapenda, Polri, Jasa Raharja). Kewajiban ekspor data objek PKB/BBNKB oleh vendor baru berlaku setelah ada kesepakatan tertulis tentang sistem mana yang menjadi sumber data resmi (*system of record*) dan siapa yang wajib mengekspornya.
 
 > Opsen PKB dan opsen BBNKB (bagian kabupaten/kota) direpresentasikan sebagai atribut pembagian pada objek PKB/BBNKB, bukan objek tersendiri. Opsen Pajak MBLB (bagian provinsi) diperlakukan sama pada objek Pajak MBLB.
+
+## Ruang lingkup tahap kedua: modul penerimaan
+
+Pajak berikut tidak memiliki register objek yang dikelola sistem pemda, sehingga tidak dimasukkan ke model objek. Keduanya akan distandarkan sebagai **data penerimaan** pada tahap kedua:
+
+- **Pajak Bahan Bakar Kendaraan Bermotor (PBBKB)** — dipungut oleh penyedia BBM; yang distandarkan adalah data penyedia/pemungut serta volume dan nilai penyerahan per jenis BBM per periode.
+- **Pajak Rokok** — dipungut oleh DJBC bersama cukai lalu dibagi ke provinsi; yang distandarkan adalah data penerimaan dan alokasinya.
+
+Catatan keputusan ada di [`docs/keputusan.md`](docs/keputusan.md).
 
 ## Pendekatan
 
