@@ -1,6 +1,6 @@
 # Open Data PDRD
 
-Standar terbuka untuk representasi data **objek pajak dan retribusi daerah (PDRD)** di Indonesia.
+Standar terbuka untuk representasi data **pajak dan retribusi daerah (PDRD)** di Indonesia.
 
 > **Status: draf awal.** Isi repo ini masih dalam penyusunan dan belum menjadi acuan resmi.
 
